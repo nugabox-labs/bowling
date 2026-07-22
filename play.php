@@ -10,8 +10,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
+<?php $metaPath = '/play.php'; require_once './view/meta.php'; ?>
     <link rel="icon" href="./img/favicon.png">
 
     <title>가민볼링장 스코어 프로그램</title>

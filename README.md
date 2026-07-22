@@ -1,10 +1,14 @@
-# Comin Bowling Jang
+# 가민볼링장 스코어 프로그램
 
-<img src="https://dev.nugabox.com/pj/bowling/img/title_white.png" width="40%" height="40%" title="COMIN BOWLING JANG" alt="COMIN BOWLING JANG"></img>
+PHP + MySQL 기반 볼링 스코어 기록 웹앱입니다.
 
+- **URL:** https://labs.nugabox.com/bowling
+- **개발:** 2019.04 ~ 2019.05 / Nuga Jang
 
->Date : 2019.04 ~ 2019.05
->
->Author : Nuga Jang
+## 기능
 
-<https://dev.nugabox.com/pj/bowling>
+- 최대 6명 플레이어 스코어 입력·자동 계산 (스트라이크·스페어 반영)
+- 핸디캡 점수 설정
+- 게임 저장·불러오기 (진행 중 / 종료)
+- 스코어 TOP 5 랭킹
+- 주변 볼링장 찾기
