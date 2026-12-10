@@ -86,28 +86,25 @@ jobs:
       - name: Send Success Notification
         if: success()
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: "7758712361"
+          MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
           GH_REPO: ${{ github.repository }}
           GH_REF: ${{ github.ref_name }}
           GH_SHA: ${{ github.sha }}
           DEPLOY_INFO_FILE: ${{ needs.build.outputs.deploy_info_file }}
         run: |
           set -e
-          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then echo "TELEGRAM_BOT_TOKEN 없음 — 텔레그램 생략"; exit 0; fi
+          if [ -z "${MATTERMOST_WEBHOOK_URL:-}" ]; then echo "MATTERMOST_WEBHOOK_URL 없음 — 알림 생략"; exit 0; fi
           INFO=""
           if [ -n "${DEPLOY_INFO_FILE:-}" ] && [ -f "$DEPLOY_INFO_FILE" ]; then INFO=$(cat "$DEPLOY_INFO_FILE"); fi
-          export INFO GH_REPO GH_REF GH_SHA TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
+          export INFO GH_REPO GH_REF GH_SHA MATTERMOST_WEBHOOK_URL
           PYBIN="$(command -v python3 2>/dev/null || command -v python 2>/dev/null || true)"
-          if [ -z "$PYBIN" ]; then echo "python 없음 — 텔레그램 생략"; exit 0; fi
+          if [ -z "$PYBIN" ]; then echo "python 없음 — 알림 생략"; exit 0; fi
           "$PYBIN" << 'PY'
           import json, os, urllib.request
 
           def send(text: str) -> None:
-              token = os.environ["TELEGRAM_BOT_TOKEN"]
-              chat = os.environ["TELEGRAM_CHAT_ID"]
-              url = f"https://api.telegram.org/bot{token}/sendMessage"
-              body = {"chat_id": chat, "text": text}
+              url = os.environ["MATTERMOST_WEBHOOK_URL"]
+              body = {"text": text}
               req = urllib.request.Request(
                   url,
                   data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
@@ -131,34 +128,31 @@ jobs:
               info if info else "(없음)",
           ]
           send("\n".join(lines))
-          print("telegram: ok")
+          print("mattermost: ok")
           PY
 
       - name: Send Failure Notification
         if: failure()
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: "7758712361"
+          MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
           GH_REPO: ${{ github.repository }}
           GH_REF: ${{ github.ref_name }}
           GH_SHA: ${{ github.sha }}
           DEPLOY_INFO_FILE: ${{ needs.build.outputs.deploy_info_file }}
         run: |
           set -e
-          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then echo "TELEGRAM_BOT_TOKEN 없음 — 텔레그램 생략"; exit 0; fi
+          if [ -z "${MATTERMOST_WEBHOOK_URL:-}" ]; then echo "MATTERMOST_WEBHOOK_URL 없음 — 알림 생략"; exit 0; fi
           INFO=""
           if [ -n "${DEPLOY_INFO_FILE:-}" ] && [ -f "$DEPLOY_INFO_FILE" ]; then INFO=$(cat "$DEPLOY_INFO_FILE"); fi
-          export INFO GH_REPO GH_REF GH_SHA TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
+          export INFO GH_REPO GH_REF GH_SHA MATTERMOST_WEBHOOK_URL
           PYBIN="$(command -v python3 2>/dev/null || command -v python 2>/dev/null || true)"
-          if [ -z "$PYBIN" ]; then echo "python 없음 — 텔레그램 생략"; exit 0; fi
+          if [ -z "$PYBIN" ]; then echo "python 없음 — 알림 생략"; exit 0; fi
           "$PYBIN" << 'PY'
           import json, os, urllib.request
 
           def send(text: str) -> None:
-              token = os.environ["TELEGRAM_BOT_TOKEN"]
-              chat = os.environ["TELEGRAM_CHAT_ID"]
-              url = f"https://api.telegram.org/bot{token}/sendMessage"
-              body = {"chat_id": chat, "text": text}
+              url = os.environ["MATTERMOST_WEBHOOK_URL"]
+              body = {"text": text}
               req = urllib.request.Request(
                   url,
                   data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
@@ -181,5 +175,5 @@ jobs:
           if info:
               lines += ["", "마지막으로 수집된 배포 정보:", info]
           send("\n".join(lines))
-          print("telegram: failure notice sent")
+          print("mattermost: failure notice sent")
           PY
