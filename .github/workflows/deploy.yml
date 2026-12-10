@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DEPLOY_DIR: /volume1/Develop/Sites/_labs/bowling
+  DEPLOY_DIR: /volume1/Develop/webapps/_labs/bowling
 
 jobs:
   build:
