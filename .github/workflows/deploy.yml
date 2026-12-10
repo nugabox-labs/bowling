@@ -70,17 +70,21 @@ jobs:
 
           cd "$DEPLOY_DIR"
 
+          # 배포 폴더는 러너와 소유자가 다를 수 있다. safe.directory 를 명시해
+          # git 소유권 검사(dubious ownership)에 걸리지 않게 한다.
+          GIT="git -c safe.directory=${DEPLOY_DIR}"
+
           step_time "git sync start"
-          git fetch origin main
-          git reset --hard origin/main
-          CUR="$(git rev-parse HEAD)"
+          $GIT fetch origin main
+          $GIT reset --hard origin/main
+          CUR="$($GIT rev-parse HEAD)"
           step_time "git sync done"
 
           {
             echo ""
             echo "HEAD: $CUR"
             echo ""
-            git log -1 --oneline
+            $GIT log -1 --oneline
           } >> "$DEPLOY_INFO_FILE"
 
       - name: Send Success Notification
